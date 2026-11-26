@@ -27,6 +27,14 @@ def validate(line: str) -> None:
         raise ValueError(f"entry must be 1-240 characters, got {len(line)}")
 
 
+def read_back(path: str, expected: str) -> None:
+    """Re-read the written file and confirm it holds exactly the entry."""
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    if written != expected:
+        raise ValueError("written entry does not match the validated line")
+
+
 def main() -> int:
     validate(ENTRY)
     out_dir = os.path.dirname(OUTPUT_PATH)
@@ -34,6 +42,7 @@ def main() -> int:
         os.makedirs(out_dir, exist_ok=True)
     with open(OUTPUT_PATH, "w", encoding="utf-8", newline="\n") as f:
         f.write(ENTRY)
+    read_back(OUTPUT_PATH, ENTRY)
     return 0
 
 
